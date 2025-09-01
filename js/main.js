@@ -16,7 +16,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- mapa ---
     const map = initializeMap('map');
+
+    // 🔹 CRIA OS PANES ANTES DE CRIAR/ADICIONAR QUALQUER CAMADA
+    map.createPane('paneAisps');   // polígonos atrás
+    map.getPane('paneAisps').style.zIndex = 400;
+
+    map.createPane('panePontos');  // pontos na frente
+    map.getPane('panePontos').style.zIndex = 650;
+
+    // --- camadas base e sobreposições ---
     const baseLayers = createBaseLayers();
     const overlayLayers = createOverlayLayers();
 
@@ -31,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- AISPs (polígonos) ---
     const aisps = [
         { nome: "AISP 02-LIBERDADE", arquivo: "aisp_liberdade.geojson", cor: "#2563eb" },
         { nome: "AISP 13-CAJAZEIRAS", arquivo: "AISP13_Cajazeiras.geojson", cor: "#16a34a" },
@@ -57,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- filtros dinâmicos ---
     const resetButton = document.getElementById('resete-mapa');
     const aispListContainer = document.getElementById('aisp-list');
     const aispSearchInput = document.getElementById('aisp-search-input');
